@@ -1,0 +1,22 @@
+# Question 2, competency question 2:
+# What are all the course titles for second-year courses? (Course code "XXX2YY")
+
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX on:   <http://stl.mie.utoronto.ca/mie353#>   # ontology namespace used in starter_yarrrml.yaml
+PREFIX ex:   <http://example.com#>                  # instance namespace used in starter_yarrrml.yaml
+# Change these if your ontology or mappings use different namespaces.
+
+# SELECT ...
+# WHERE {
+# }
+
+SELECT DISTINCT ?title
+WHERE {
+    ?course a on:Course .
+    ?course on:courseCode ?code .
+    ?course on:courseName ?title .
+    FILTER (regex(str(?code), "^[A-Za-z]{3}2[0-9]{2}$"))
+}
+

@@ -1,0 +1,28 @@
+# Question 2, competency question 3:
+# What are the full names (first and last) of professors teaching at least two courses?
+
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX on:   <http://stl.mie.utoronto.ca/mie353#>   # ontology namespace used in starter_yarrrml.yaml
+PREFIX ex:   <http://example.com#>                  # instance namespace used in starter_yarrrml.yaml
+# Change these if your ontology or mappings use different namespaces.
+
+# SELECT ...
+# WHERE {
+# }
+
+SELECT DISTINCT ?first ?last
+WHERE {
+    ?professor a on:Professor .
+    ?professor on:hasFirstName ?first .
+    ?professor on:hasLastName ?last .
+
+    ?offering1 on:taughtBy ?professor .
+    ?offering1 on:offeringOf ?course1 .
+
+    ?offering2 on:taughtBy ?professor .
+    ?offering2 on:offeringOf ?course2 .
+
+    FILTER (?course1 != ?course2)
+}

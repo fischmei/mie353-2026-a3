@@ -1,0 +1,33 @@
+# Question 2, competency question 6:
+# List all students (full names) who have taken the "Control Systems I" course and also failed at least one other course (a failing grade is 49 or below).
+
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX on:   <http://stl.mie.utoronto.ca/mie353#>   # ontology namespace used in starter_yarrrml.yaml
+PREFIX ex:   <http://example.com#>                  # instance namespace used in starter_yarrrml.yaml
+# Change these if your ontology or mappings use different namespaces.
+
+# SELECT ...
+# WHERE {
+# }
+
+SELECT DISTINCT ?first ?last
+WHERE {
+    ?student a on:Student .
+    ?student on:hasFirstName ?first .
+    ?student on:hasLastName ?last .
+
+    ?entry1 on:hasStudent ?student .
+    ?entry1 on:hasOffering ?offering1 .
+    ?offering1 on:offeringOf ?course1 .
+    ?course1 on:courseName "Control Systems I" .
+
+    ?entry2 on:hasStudent ?student .
+    ?entry2 on:hasOffering ?offering2 .
+    ?offering2 on:offeringOf ?course2 .
+    ?entry2 on:grade ?grade .
+
+    FILTER (?course1 != ?course2 && ?grade <= 49)
+}
+

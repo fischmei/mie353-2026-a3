@@ -1,0 +1,22 @@
+% Students
+student(amy).
+student(ben).
+student(cara).
+% Courses
+course(mie100).
+course(mie200).
+course(mie300).
+course(mat100).
+% Enrolments
+enrolled(amy,mie100).
+enrolled(amy,mie200).
+enrolled(ben,mie100).
+enrolled(cara,mat100).
+% Completed courses
+passed(amy,mie100).
+passed(ben,mat100).
+passed(cara,mat100).
+% Prerequisites: prereq(P,C) = P is prerequisite of C
+prereq(mie100,mie200).
+prereq(mie200,mie300).
+prereq(mat100,mie300).

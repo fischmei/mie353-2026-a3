@@ -1,0 +1,22 @@
+# Question 2, competency question 7:
+# What are the full names and emails of all persons?
+
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX on:   <http://stl.mie.utoronto.ca/mie353#>   # ontology namespace used in starter_yarrrml.yaml
+PREFIX ex:   <http://example.com#>                  # instance namespace used in starter_yarrrml.yaml
+# Change these if your ontology or mappings use different namespaces.
+
+# SELECT ...
+# WHERE {
+# }
+
+SELECT DISTINCT ?first ?last ?email
+WHERE {
+    ?person rdf:type/rdfs:subClassOf* on:Person .
+    ?person on:hasFirstName ?first .
+    ?person on:hasLastName ?last .
+    ?person on:hasEmail ?email .
+}
+

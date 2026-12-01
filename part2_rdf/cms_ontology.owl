@@ -1,0 +1,294 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://stl.mie.utoronto.ca/mie353#"
+     xml:base="http://stl.mie.utoronto.ca/mie353"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://stl.mie.utoronto.ca/mie353"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://stl.mie.utoronto.ca/mie353#hasOffering -->
+
+    <owl:ObjectProperty rdf:about="http://stl.mie.utoronto.ca/mie353#hasOffering">
+        <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#TranscriptEntry"/>
+        <rdfs:range rdf:resource="http://stl.mie.utoronto.ca/mie353#Offering"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://stl.mie.utoronto.ca/mie353#hasStudent -->
+
+    <owl:ObjectProperty rdf:about="http://stl.mie.utoronto.ca/mie353#hasStudent">
+        <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#TranscriptEntry"/>
+        <rdfs:range rdf:resource="http://stl.mie.utoronto.ca/mie353#Student"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://stl.mie.utoronto.ca/mie353#offeredBy -->
+
+    <owl:ObjectProperty rdf:about="http://stl.mie.utoronto.ca/mie353#offeredBy">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#Course"/>
+        <rdfs:range rdf:resource="http://stl.mie.utoronto.ca/mie353#University"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://stl.mie.utoronto.ca/mie353#offeringOf -->
+
+    <owl:ObjectProperty rdf:about="http://stl.mie.utoronto.ca/mie353#offeringOf">
+        <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#Offering"/>
+        <rdfs:range rdf:resource="http://stl.mie.utoronto.ca/mie353#Course"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://stl.mie.utoronto.ca/mie353#offeringUniversity -->
+
+    <owl:ObjectProperty rdf:about="http://stl.mie.utoronto.ca/mie353#offeringUniversity">
+        <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#Offering"/>
+        <rdfs:range rdf:resource="http://stl.mie.utoronto.ca/mie353#University"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://stl.mie.utoronto.ca/mie353#taughtBy -->
+
+    <owl:ObjectProperty rdf:about="http://stl.mie.utoronto.ca/mie353#taughtBy">
+        <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#Offering"/>
+        <rdfs:range rdf:resource="http://stl.mie.utoronto.ca/mie353#Professor"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://stl.mie.utoronto.ca/mie353#worksAt -->
+
+    <owl:ObjectProperty rdf:about="http://stl.mie.utoronto.ca/mie353#worksAt">
+        <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#Professor"/>
+        <rdfs:range rdf:resource="http://stl.mie.utoronto.ca/mie353#University"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://stl.mie.utoronto.ca/mie353#country -->
+
+    <owl:DatatypeProperty rdf:about="http://stl.mie.utoronto.ca/mie353#country">
+        <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#University"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://stl.mie.utoronto.ca/mie353#courseCode -->
+
+    <owl:DatatypeProperty rdf:about="http://stl.mie.utoronto.ca/mie353#courseCode">
+        <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#Course"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://stl.mie.utoronto.ca/mie353#courseName -->
+
+    <owl:DatatypeProperty rdf:about="http://stl.mie.utoronto.ca/mie353#courseName">
+        <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#Course"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://stl.mie.utoronto.ca/mie353#gradCourse -->
+
+    <owl:DatatypeProperty rdf:about="http://stl.mie.utoronto.ca/mie353#gradCourse">
+        <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#Course"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://stl.mie.utoronto.ca/mie353#grade -->
+
+    <owl:DatatypeProperty rdf:about="http://stl.mie.utoronto.ca/mie353#grade">
+        <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#TranscriptEntry"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://stl.mie.utoronto.ca/mie353#hasEmail -->
+
+    <owl:DatatypeProperty rdf:about="http://stl.mie.utoronto.ca/mie353#hasEmail">
+        <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#Person"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://stl.mie.utoronto.ca/mie353#hasFirstName -->
+
+    <owl:DatatypeProperty rdf:about="http://stl.mie.utoronto.ca/mie353#hasFirstName">
+        <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#Person"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://stl.mie.utoronto.ca/mie353#hasLastName -->
+
+    <owl:DatatypeProperty rdf:about="http://stl.mie.utoronto.ca/mie353#hasLastName">
+        <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#Person"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://stl.mie.utoronto.ca/mie353#hasOffice -->
+
+    <owl:DatatypeProperty rdf:about="http://stl.mie.utoronto.ca/mie353#hasOffice">
+        <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#Professor"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://stl.mie.utoronto.ca/mie353#offeringId -->
+
+    <owl:DatatypeProperty rdf:about="http://stl.mie.utoronto.ca/mie353#offeringId">
+        <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#Offering"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://stl.mie.utoronto.ca/mie353#professorId -->
+
+    <owl:DatatypeProperty rdf:about="http://stl.mie.utoronto.ca/mie353#professorId">
+        <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#Professor"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://stl.mie.utoronto.ca/mie353#studentId -->
+
+    <owl:DatatypeProperty rdf:about="http://stl.mie.utoronto.ca/mie353#studentId">
+        <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#Student"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://stl.mie.utoronto.ca/mie353#universityId -->
+
+    <owl:DatatypeProperty rdf:about="http://stl.mie.utoronto.ca/mie353#universityId">
+        <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#University"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://stl.mie.utoronto.ca/mie353#universityName -->
+
+    <owl:DatatypeProperty rdf:about="http://stl.mie.utoronto.ca/mie353#universityName">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
+        <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#University"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://stl.mie.utoronto.ca/mie353#year -->
+
+    <owl:DatatypeProperty rdf:about="http://stl.mie.utoronto.ca/mie353#year">
+        <rdfs:domain rdf:resource="http://stl.mie.utoronto.ca/mie353#Offering"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://stl.mie.utoronto.ca/mie353#Course -->
+
+    <owl:Class rdf:about="http://stl.mie.utoronto.ca/mie353#Course"/>
+    
+
+
+    <!-- http://stl.mie.utoronto.ca/mie353#Offering -->
+
+    <owl:Class rdf:about="http://stl.mie.utoronto.ca/mie353#Offering"/>
+    
+
+
+    <!-- http://stl.mie.utoronto.ca/mie353#Person -->
+
+    <owl:Class rdf:about="http://stl.mie.utoronto.ca/mie353#Person"/>
+    
+
+
+    <!-- http://stl.mie.utoronto.ca/mie353#Professor -->
+
+    <owl:Class rdf:about="http://stl.mie.utoronto.ca/mie353#Professor">
+        <rdfs:subClassOf rdf:resource="http://stl.mie.utoronto.ca/mie353#Person"/>
+    </owl:Class>
+    
+
+
+    <!-- http://stl.mie.utoronto.ca/mie353#Student -->
+
+    <owl:Class rdf:about="http://stl.mie.utoronto.ca/mie353#Student">
+        <rdfs:subClassOf rdf:resource="http://stl.mie.utoronto.ca/mie353#Person"/>
+    </owl:Class>
+    
+
+
+    <!-- http://stl.mie.utoronto.ca/mie353#TranscriptEntry -->
+
+    <owl:Class rdf:about="http://stl.mie.utoronto.ca/mie353#TranscriptEntry"/>
+    
+
+
+    <!-- http://stl.mie.utoronto.ca/mie353#University -->
+
+    <owl:Class rdf:about="http://stl.mie.utoronto.ca/mie353#University"/>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+

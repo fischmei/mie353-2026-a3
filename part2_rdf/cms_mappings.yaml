@@ -1,0 +1,85 @@
+
+prefixes:
+  rr: http://www.w3.org/ns/r2rml#
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  ex: http://example.com#
+  'on': http://stl.mie.utoronto.ca/mie353#
+  xsd: http://www.w3.org/2001/XMLSchema#
+
+mappings:
+  students:
+    sources:
+      - [students.csv]
+    s: ex:student_$(studentId)
+    po:
+      - [a, on:Student]
+      - [on:studentId, $(studentId)]
+      - [on:hasFirstName, $(firstName)]
+      - [on:hasLastName, $(lastName)]
+      - [on:hasEmail, $(email)]
+
+  universities:
+    sources:
+      - [universities.csv]
+    s: ex:$(universityId)
+    po:
+      - [a, on:University]
+      - [on:universityId, $(universityId)]
+      - [on:universityName, $(universityName)]
+      - [on:country, $(country)]
+
+  professors:
+    sources:
+      - [professors.csv]
+    s: ex:professor_$(profId)
+    po:
+      - [a, on:Professor]
+      - [on:professorId, $(profId)]
+      - [on:hasFirstName, $(firstName)]
+      - [on:hasLastName, $(lastName)]
+      - [on:hasEmail, $(email)]
+      - [on:hasOffice, $(office)]
+      - [on:worksAt, ex:$(universityId)~iri]
+
+  courses:
+    sources:
+      - [courses.csv]
+    s: ex:$(universityId)_$(courseId)
+    po:
+      - [a, on:Course]
+      - [on:courseCode, $(courseId)]
+      - [on:courseName, $(courseName)]
+      - [on:offeredBy, ex:$(universityId)~iri]
+      - p: on:gradCourse
+        o:
+          value: $(gradCourse)
+          datatype: xsd:integer
+
+  offerings:
+    sources:
+      - [offerings.csv]
+    s: ex:$(offeringId)
+    po:
+      - [a, on:Offering]
+      - [on:offeringId, $(offeringId)]
+      - [on:offeringOf, ex:$(universityId)_$(courseId)~iri]
+      - [on:taughtBy, ex:professor_$(professorId)~iri]
+      - [on:offeringUniversity, ex:$(universityId)~iri]
+      - p: on:year
+        o:
+          value: $(year)
+          datatype: xsd:integer
+
+  transcripts:
+    sources:
+      - [transcript.csv]
+    s: ex:transcript_$(studentId)_$(offeringId)
+    po:
+      - [a, on:TranscriptEntry]
+      - [on:hasStudent, ex:student_$(studentId)~iri]
+      - [on:hasOffering, ex:$(offeringId)~iri]
+      - p: on:grade
+        o:
+          value: $(grade)
+          datatype: xsd:integer

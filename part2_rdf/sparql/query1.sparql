@@ -1,0 +1,26 @@
+# Question 2, competency question 1:
+# What was the highest grade received in any offering of "mie444" at the University of Toronto?
+
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX on:   <http://stl.mie.utoronto.ca/mie353#>   # ontology namespace used in starter_yarrrml.yaml
+PREFIX ex:   <http://example.com#>                  # instance namespace used in starter_yarrrml.yaml
+# Change these if your ontology or mappings use different namespaces.
+
+# SELECT ...
+# WHERE {
+# }
+
+SELECT (MAX(?grade) AS ?highestGrade)
+WHERE {
+    ?university a on:University .
+    ?university on:universityName "University of Toronto" .
+    ?course a on:Course .
+    ?course on:courseCode "mie444" .
+    ?course on:offeredBy ?university .
+    ?offering on:offeringOf ?course .
+    ?entry on:hasOffering ?offering .
+    ?entry on:grade ?grade .
+}
+
